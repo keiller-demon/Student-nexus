@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Terms of Service · Student Nexus</title>
+<meta name="description" content="The rules for using Student Nexus, written for what the app actually does." />
+<style>
+  :root {
+    --ink: #14161f;
+    --muted: #5b6070;
+    --brand: #3155e8;
+    --line: #e4e6ee;
+    --bg: #ffffff;
+    --soft: #f6f7fb;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 0 20px 72px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+    padding: 24px 0 20px; border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+  .logo {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-size: 15px;
+  }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+  .back { color: var(--brand); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .back[aria-current="page"] { color: var(--muted); pointer-events: none; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; margin: 32px 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.22rem; margin: 40px 0 10px; letter-spacing: -0.01em; }
+  h3 { font-size: 1.02rem; margin: 26px 0 8px; }
+  p, li { color: #262a36; }
+  .updated { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+  .lede { color: var(--muted); }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  li > ul { margin: 6px 0; }
+  .toc {
+    background: var(--soft); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 22px; margin: 28px 0 8px;
+  }
+  .toc h2 { margin: 0 0 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--brand); text-decoration: underline; }
+  a { color: var(--brand); }
+  .panel {
+    border: 1px solid var(--line); border-left: 3px solid var(--brand);
+    background: var(--soft); border-radius: 10px;
+    padding: 14px 18px; margin: 20px 0;
+  }
+  .panel p { margin: 6px 0; }
+  .panel p:first-child { margin-top: 0; }
+  .panel p:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer a { color: var(--brand); }
+  @media (max-width: 560px) {
+    .toc ol { columns: 1; }
+    body { padding-bottom: 56px; }
+  }
+  @media print {
+    body { padding: 0; font-size: 12pt; }
+    header, .toc, footer { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true">SN</span> Student Nexus</div>
+    <nav class="nav-links">
+      <a class="back" href="/privacy.html">Privacy</a>
+      <a class="back" href="/terms.html" aria-current="page">Terms</a>
+      <a class="back" href="/">App</a>
+    </nav>
+  </header>
+
+  <h1>Terms of Service</h1>
+  <p class="updated">Last updated: December 12, 2026</p>
+
+  <p class="lede">Student Nexus is a free student project. These are the rules for using it, kept short and matched to the features that exist.</p>
+
+  <p>By signing in or using Student Nexus ("the app"), you agree to these Terms. If you do not agree, please do not use the app. What the app stores, and how to get it deleted, is explained in the <a href="/privacy.html">Privacy Policy</a>.</p>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Who we are</a></li>
+      <li><a href="#s2">Accounts</a></li>
+      <li><a href="#s3">Rules of use</a></li>
+      <li><a href="#s4">Your content</a></li>
+      <li><a href="#s5">Public and private areas</a></li>
+      <li><a href="#s6">The AI study assistant</a></li>
+      <li><a href="#s7">Moderation and admins</a></li>
+      <li><a href="#s8">Availability</a></li>
+      <li><a href="#s9">Ending your use</a></li>
+      <li><a href="#s10">Liability</a></li>
+      <li><a href="#s11">Governing law</a></li>
+      <li><a href="#s12">Changes and contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="s1">1. Who we are</h2>
+  <p>Student Nexus is a free web app for students, run as a personal project by a student in Nepal. The app is at <a href="https://student-nexus-gene.onrender.com/">https://student-nexus-gene.onrender.com/</a>. It is not a company, and nothing here creates an employment, agency or commercial relationship between us.</p>
+
+  <h2 id="s2">2. Accounts</h2>
+  <p>You sign in with <strong>Sign in with Google</strong>. We never store your Google password. By signing in you agree that the name, email address and profile picture on that Google account may be used to create your profile in the app.</p>
+  <ul>
+    <li>Use your own Google account. Do not sign in with someone else's account.</li>
+    <li>You are responsible for what happens through your account, so keep that Google account secure and log out on shared devices.</li>
+    <li>You must be at least 16 years old to use the app.</li>
+    <li>One account per person. Do not create accounts to get around a ban.</li>
+  </ul>
+
+  <h2 id="s3">3. Rules of use</h2>
+  <p>This is a shared study space. Do not use the app to:</p>
+  <ul>
+    <li><strong>Harass anyone.</strong> No bullying, threats, stalking, hate speech, or targeted insults.</li>
+    <li><strong>Post illegal or harmful material</strong>, including sexual content, content that promotes self-harm, or instructions for hurting others.</li>
+    <li><strong>Share someone's private information</strong> without permission — home addresses, phone numbers, ID documents, private messages, or photos of them.</li>
+    <li><strong>Impersonate</strong> another person or claim to represent a school, class or organisation you do not.</li>
+    <li><strong>Spam or advertise</strong> — repeated posts, referral links, or selling things.</li>
+    <li><strong>Break the app.</strong> No attempts to access other accounts, probe or attack the server, overload it, or scrape its data with bots.</li>
+    <li><strong>Upload malware</strong> or files designed to damage someone's device.</li>
+    <li><strong>Post content you do not have the rights to</strong>, such as copyrighted material or paid course notes you are not allowed to share.</li>
+    <li><strong>Abuse reporting.</strong> Report buttons are for genuine problems, not for targeting people you dislike.</li>
+  </ul>
+  <p>Breaking these rules can get your content removed and your account banned. Bans are applied from the Admin Panel and can be reversed by an admin.</p>
+
+  <h2 id="s4">4. Your content</h2>
+  <p>You keep ownership of what you post — text, images, comments, messages and flashcards. By posting, you give us permission to store and display that content inside the app, and to remove or hide it if it breaks these Terms. That permission exists only to run the app; we do not sell your content or use it for advertising.</p>
+  <p>You are responsible for what you post and for having the right to post it. We do not check content before it appears.</p>
+  <p>You can delete your own posts, comments, and flashcard decks and cards from inside the app. Deleting a post removes its comments and likes with it.</p>
+
+  <h2 id="s5">5. Public and private areas</h2>
+  <ul>
+    <li><strong>Public:</strong> your profile, posts, comments, and your place on the leaderboard are visible to other users of the app.</li>
+    <li><strong>Private:</strong> direct messages are visible only to the people in that conversation.</li>
+    <li><strong>Yours only:</strong> flashcard decks and AI conversations are visible only to you.</li>
+  </ul>
+  <p>Anyone you message can screenshot or copy what you send. Do not send anything you would regret sharing.</p>
+  <p>You can report a post, a comment or a user. A report records your reason and is visible to administrators, who can see the content you reported.</p>
+
+  <h2 id="s6">6. The AI study assistant</h2>
+  <p>The assistant is powered by a third-party AI model. Its answers are generated automatically and <strong>can be wrong</strong> — confidently wrong, out of date, or unsuitable. Treat them as a study aid, not as an authority.</p>
+  <ul>
+    <li>Check anything important against your textbook, your teacher, or a reliable source before relying on it.</li>
+    <li>Do not submit AI output as your own work where your school or course forbids it. You are responsible for following your institution's rules on AI use.</li>
+    <li>Do not paste confidential or sensitive information into the assistant — passwords, ID numbers, other people's private details, or anything you would not want stored.</li>
+    <li>Your prompts and any image you attach are sent to the AI provider to generate a reply, and the conversation is saved so you can return to it.</li>
+    <li>The assistant can be slow or temporarily unavailable, especially when the app has been idle and is starting up.</li>
+  </ul>
+
+  <h2 id="s7">7. Moderation and admins</h2>
+  <p>Administrators can review reports, hide or delete posts and comments, ban or unban accounts, and grant admin rights. Admin decisions are made using reasonable judgement, but this is a student-run app — there is no formal appeal process or support team.</p>
+  <p>If you think a moderation decision was wrong, email us using the address below and we will look at it when we can.</p>
+
+  <h2 id="s8">8. Availability</h2>
+  <p>The app is provided <strong>free, as-is, and when it happens to be running</strong>. It is hosted on a free tier, which means:</p>
+  <ul>
+    <li>The first visit after a quiet period can take up to a minute while the server wakes up.</li>
+    <li>There may be outages, and features may change or disappear without notice.</li>
+    <li><strong>Keep your own copy of anything important.</strong> We cannot promise data will never be lost, and we do not provide backups to users.</li>
+  </ul>
+
+  <h2 id="s9">9. Ending your use</h2>
+  <p>You can stop using the app at any time, and log out to end your session. To delete your account and its content, email us from the address you signed in with; there is no self-service delete button yet.</p>
+  <p>We may suspend or ban your account if you break these Terms, if we are required to by law, or if your use puts other users at risk. Where it is practical, we will say why.</p>
+
+  <h2 id="s10">10. Liability</h2>
+  <p>To the extent the law allows, the app is provided without warranties of any kind. We are not liable for lost data, lost marks, missed deadlines, or any indirect loss arising from using — or being unable to use — the app.</p>
+  <p>You are responsible for your own content and for how you use the app, including any work you submit that was influenced by it.</p>
+  <p>Nothing here limits liability that cannot lawfully be limited.</p>
+
+  <h2 id="s11">11. Governing law</h2>
+  <p>These Terms are governed by the laws of Nepal. Disputes will be handled by the courts of Nepal, unless the consumer law of your own country gives you a right to go elsewhere.</p>
+
+  <h2 id="s12">12. Changes and contact</h2>
+  <p>We may update these Terms. Changes appear on this page with a new date at the top, and significant changes will be announced in the app. Continuing to use the app after a change means you accept it.</p>
+  <p>Questions about these Terms: <a href="mailto:noobguy028@gmail.com">noobguy028@gmail.com</a>.</p>
+
+  <footer>
+    <p>Student Nexus · <a href="/privacy.html">Privacy Policy</a> · <a href="/">Return to the app</a></p>
+  </footer>
+</div>
+</body>
+</html>
