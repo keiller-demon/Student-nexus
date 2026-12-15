@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -9,6 +9,8 @@ import {
   getListUserPostsQueryKey,
   useTogglePostLike,
   useTogglePostSave,
+  useCreateChatConversation,
+  getListChatConversationsQueryKey,
 } from "@workspace/api-client-react";
 import { PostCard } from "@/components/post-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -30,6 +32,7 @@ import { format } from "date-fns";
 export default function Profile() {
   const { id } = useParams();
   const userId = id!;
+  const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { user: currentUser } = useAuth();
   const { toast } = useToast();
@@ -38,6 +41,8 @@ export default function Profile() {
   const [reportReason, setReportReason] = useState("");
   const [isReporting, setIsReporting] = useState(false);
   const [isTogglingBlock, setIsTogglingBlock] = useState(false);
+  const [isStartingChat, setIsStartingChat] = useState(false);
+  const createConversation = useCreateChatConversation();
 
   const { data: profile, isLoading: profileLoading } = useGetUserProfile(userId, {
     query: { enabled: !!userId, queryKey: getGetUserProfileQueryKey(userId) }
@@ -92,6 +97,29 @@ export default function Profile() {
     } finally {
       setIsTogglingBlock(false);
     }
+  };
+
+  // Opens the existing conversation with this user, or creates one, then
+  // navigates straight into it. The server reuses an existing chat if present.
+  const handleMessage = () => {
+    setIsStartingChat(true);
+    createConversation.mutate(
+      { data: { recipientId: userId } },
+      {
+        onSuccess: (conversation) => {
+          queryClient.invalidateQueries({ queryKey: getListChatConversationsQueryKey() });
+          setLocation(`/chat/${conversation.id}`);
+        },
+        onError: () => {
+          toast({
+            title: "Couldn't start the chat",
+            description: "You can't message this user right now.",
+            variant: "destructive",
+          });
+        },
+        onSettled: () => setIsStartingChat(false),
+      }
+    );
   };
 
   const handleReport = async () => {
@@ -166,7 +194,22 @@ export default function Profile() {
           </div>
 
           {!isOwnProfile && currentUser && (
-            <div className="flex justify-center gap-3 mt-6">
+            <div className="flex flex-wrap justify-center gap-3 mt-6">
+              {!isBlocked && (
+                <Button
+                  size="sm"
+                  className="gap-2"
+                  onClick={handleMessage}
+                  disabled={isStartingChat}
+                >
+                  {isStartingChat ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <MessageSquare className="h-4 w-4" />
+                  )}
+                  Message
+                </Button>
+              )}
               <Button
                 variant={isBlocked ? "default" : "outline"}
                 size="sm"
